@@ -4,7 +4,7 @@ set -eo pipefail
 # Set multidev environment variables and composer constraint for CI.
 # Reads from job env: DRUPAL_VERSION, PHP_VERSION, GITHUB_RUN_NUMBER
 # Reads from step env: GIT_REF, GIT_REF_TYPE
-# Writes to $GITHUB_ENV: MULTIDEV_NAME, MULTIDEV_PREFIX, GIT_CONSTRAINT
+# Writes to $GITHUB_ENV: MULTIDEV_NAME, GIT_CONSTRAINT
 
 if [[ -z "$DRUPAL_VERSION" || -z "$PHP_VERSION" || -z "$GITHUB_RUN_NUMBER" ]]; then
   echo "::error::DRUPAL_VERSION, PHP_VERSION, and GITHUB_RUN_NUMBER must be set."
@@ -14,9 +14,6 @@ fi
 # Multidev name: d{drupal}p{php}-{run} e.g. d10p82-42 (max 11 chars, truncated in create-multidev.sh)
 PHP_SHORT=$(echo "$PHP_VERSION" | tr -d '.')
 echo "MULTIDEV_NAME=d${DRUPAL_VERSION}p${PHP_SHORT}-${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-
-# Prefix used by cleanup script to find stale multidevs from prior runs
-echo "MULTIDEV_PREFIX=d${DRUPAL_VERSION}p${PHP_SHORT}-" >> "$GITHUB_ENV"
 
 # Convert git ref to a composer version constraint:
 #   Tags (e.g. 1.0.0-beta1)             -> use as-is: 1.0.0-beta1
