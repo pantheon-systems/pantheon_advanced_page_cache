@@ -67,3 +67,9 @@ For your local environment, you can override the surrogate key header limit, whi
 ## Feedback and collaboration
 
 For real time discussion of the module find Pantheon developers in our [Power Users Slack channel](https://pantheon.io/docs/power-users/). Bug reports and feature requests should be posted in [the drupal.org issue queue.](https://www.drupal.org/project/issues/pantheon_advanced_page_cache?categories=All) For code changes, please submit pull requests against the [GitHub repository](https://github.com/pantheon-systems/pantheon_advanced_page_cache) rather than posting patches to drupal.org.
+
+## drupal.org mirror
+
+Every branch pushed to GitHub is mirrored to drupal.org by `.github/workflows/mirror.yml`, which only pushes and never deletes. When you delete a feature branch on GitHub (for example after a merge), the mirrored copy stays on drupal.org, so prune it afterwards with [`prune-dorg-branches.sh`](https://github.com/pantheon-systems/scratchpad/blob/main/pwtyler/site-5788-dorg-mirror-cleanup/prune-dorg-branches.sh). Run `prune-dorg-branches.sh pantheon_advanced_page_cache pantheon_advanced_page_cache` for a dry-run list of stale branches; actually deleting them needs drupal.org maintainer access.
+
+If the mirror push is rejected as non-fast-forward, the drupal.org branch has diverged from GitHub (for example after a force push). The mirror will keep failing for that branch until a drupal.org maintainer deletes or resets it.
